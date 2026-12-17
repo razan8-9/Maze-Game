@@ -4,10 +4,22 @@ A procedural 3D maze game built in Unity (C#). Every run generates a new
 seeded maze: race the timer to the glowing exit portal, and detour into dead
 ends to collect the optional stars if you want a perfect run.
 
-![Gameplay screenshot placeholder — add a screenshot or GIF here after your first playtest.](docs/screenshot-placeholder.png)
+![Web demo preview — rendered from the playable web demo, not a Unity screenshot.](preview/web-demo-preview.svg)
 
-> Note: the image above is a placeholder path. Replace it with a real
-> screenshot/GIF from the Unity Editor (Game view) once you have played a run.
+> The preview above is rendered from the **web demo** (see below), using the
+> same seeded maze generation as the Unity project. It is not a Unity
+> screenshot. Replace or supplement it with a real screenshot/GIF from the
+> Unity Editor (Game view) after a playtest.
+
+## Play the web demo
+
+A self-contained browser version lives in [`web/index.html`](web/index.html) —
+no build step or dependencies. Open the file in any modern browser, or serve
+the repository with GitHub Pages and visit `/web/`. It ports the Core logic
+(seeded recursive-backtracker generation, BFS farthest exit, stars in the
+farthest dead ends) to JavaScript and adds keyboard + touch-drag movement, a
+timer, per-difficulty best times, and win/restart flow. You can also share a
+specific maze with query parameters, e.g. `web/index.html?difficulty=Hard&seed=20261217`.
 
 ## Features
 
@@ -33,6 +45,9 @@ ends to collect the optional stars if you want a perfect run.
   scene with zero setup.
 - **Unit tests** — EditMode tests cover maze connectivity, the spanning-tree
   property, wall symmetry, seed reproducibility and star-placement ordering.
+- **Web demo** — a playable single-file browser port in `web/index.html`,
+  sharing the same generation/placement rules, for quick portfolio demos
+  without opening Unity.
 
 ## How to open and run
 
@@ -84,6 +99,10 @@ Assets/
   Tests/
     EditMode/
       MazeGeneratorTests.cs  NUnit tests for the Core layer
+web/
+  index.html                 Playable browser demo (Core logic ported to JS)
+preview/
+  web-demo-preview.svg       Preview rendered from the web demo (not Unity)
 ```
 
 Design choices worth noting:
