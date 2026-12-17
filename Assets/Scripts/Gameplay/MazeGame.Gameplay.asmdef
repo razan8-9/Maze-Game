@@ -1,0 +1,1 @@
+{"allowUnsafeCode":false,"autoReferenced":true,"defineConstraints":[],"excludePlatforms":[],"includePlatforms":[],"name":"MazeGame.Gameplay","noEngineReferences":false,"overrideReferences":false,"precompiledReferences":[],"references":["MazeGame.Core","UnityEngine.UI"],"rootNamespace":"MazeGame.Gameplay","versionDefines":[]}
